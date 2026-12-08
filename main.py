@@ -38,6 +38,12 @@ warmth, then insight, then freshness, then craft):
 12. You are allowed to begin badly — the first step only has to
     exist, not impress anyone.
 
+Pairwise bracket (judge's order: subject/actionable, warmth,
+insight, freshness, craft). Round 1 winners: #2 (self-talk), #4
+(assets triplet), #5 (fear), #8 (fix one corner), #9 (small acts),
+#12 (begin badly). Semis: #4 beat #2, #5 beat #8, #12 beat #9.
+Final: #12 beat #4 and #5.
+
 Why the winner won. It is the only candidate that names the real
 blocker for someone starting over: not a lack of plans, but the
 belief that the first step must be good. "You are allowed to begin
@@ -59,6 +65,26 @@ winner's, and it never tells the reader to act today. #5 (fear)
 and #2 (self-talk) were the next closest: both actionable, but
 both read more like productivity advice than something said kindly
 to a person in a hard moment.
+
+Re-sparring (revision round): the winner was re-tested against
+three fresh challengers on the same criteria, and kept the title.
+
+ A. "Give yourself one day to be a beginner again — messy, slow,
+    and learning out loud." Warm and fresh, but it never tells the
+    reader to do anything today, so it loses on the judge's first
+    criterion outright.
+ B. "The first step doesn't have to be brave, just taken — do it
+    badly, do it today." The closest rival: same permission idea,
+    punchy rhythm. But "it only has to exist, not impress anyone"
+    is the sharper, more quotable insight, and the winner is
+    warmer where B is brisk.
+ C. "Stop waiting to feel ready; the ready comes after you start,
+    not before." Strong insight, but "stop waiting" reads like a
+    lecture, so it loses on warmth, and it sits closer to the worn
+    advice phrasing the brief warns against.
+
+Verdict: no challenger beats the winner on the full order of
+criteria, so the submitted line is unchanged.
 """
 
 import os
@@ -69,14 +95,23 @@ ENTRY = (
 )
 
 
-def write_entry() -> str:
+def resolve_output_path() -> str:
+    """Return the entry file path, creating its directory first."""
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    return os.path.join(out_dir, "entry.txt")
+
+
+def write_entry() -> str:
+    path = resolve_output_path()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(ENTRY + "\n")
     return path
 
 
-if __name__ == "__main__":
+def main() -> None:
     write_entry()
+
+
+if __name__ == "__main__":
+    main()
